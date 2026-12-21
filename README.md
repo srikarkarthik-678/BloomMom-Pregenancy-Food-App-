@@ -18,7 +18,7 @@
 - **Maternal Health Dashboard**
   - **Pregnancy Milestone Banner:** Weekly baby size comparison and gestational countdown (e.g., *Week 24 • Trimester 2*).
   - **Vital Metric Cards:** Real-time calorie intake, hydration progress (`L`), and fetal kick tracking.
-  - **Fetal Growth & Development Card:** Interactive anatomical visual with fetal heart rate, amniotic fluid index (AFI), and placental flow metrics.
+  - **Fetal Growth & Development Card:** Anatomical visual with fetal heart rate, amniotic fluid index (AFI), and placental flow metrics.
   - **Micronutrient Tracking:** Progress bars for **Folate / Folic Acid**, **Elemental Iron**, **Calcium**, and **DHA Omega-3**.
   - **Hydration Station:** Tap-to-log water intake glasses (`+250 ml` glass / `+500 ml` bottle).
   - **Weekly Compliance Insights:** 7-day SVG bar chart comparing calorie and water consistency.
@@ -56,16 +56,68 @@
 
 ## 📁 Project Structure
 
-```text
-BloomMom/
-├── App.tsx                 # Main app shell, dashboard, navigation & modals
-├── AuthPortalScreen.tsx    # Phone OTP verification & role selector (Mother / ASHA)
-├── OnboardingScreen.tsx    # Intro / welcome screen
-├── ReportsScreen.tsx       # Clinical & prenatal reports (localized EN/HI/TE)
-├── CalendarScreen.tsx      # 7-day schedule, reminders & activity log
-├── AshaAdminScreen.tsx     # ASHA worker weekly monitoring portal
-├── SettingsScreen.tsx      # Profile, vitals, reminders & preferences
-├── LanguageContext.tsx     # EN/HI/TE translations & dropdown selector component
-├── supabase.ts             # Supabase client initialization
-├── mockData.ts             # Initial user profile & baseline mock data
-└── heart.jpg               # Fetal growth card visual asset
+    BloomMom/
+    ├── App.tsx                 # Main app shell, dashboard, navigation & modals
+    ├── AuthPortalScreen.tsx    # Phone OTP verification & role selector (Mother / ASHA)
+    ├── OnboardingScreen.tsx    # Intro / welcome screen
+    ├── ReportsScreen.tsx       # Clinical & prenatal reports (localized EN/HI/TE)
+    ├── CalendarScreen.tsx      # 7-day schedule, reminders & activity log
+    ├── AshaAdminScreen.tsx     # ASHA worker weekly monitoring portal
+    ├── SettingsScreen.tsx      # Profile, vitals, reminders & preferences
+    ├── LanguageContext.tsx     # EN/HI/TE translations & dropdown selector component
+    ├── supabase.ts             # Supabase client initialization
+    ├── mockData.ts             # Initial user profile & baseline mock data
+    └── heart.jpg               # Fetal growth card visual asset
+
+---
+
+## 🎨 Design System
+
+| Token | Hex | Usage |
+| :--- | :--- | :--- |
+| **Primary Rose** | `#BE185D` | Active buttons, role cards, tabs, language pill |
+| **Dark Rose** | `#9D174D` | Secondary rose actions, active text |
+| **Soft Blush Canvas** | `#FDF2F8` | Main dashboard, reports, and calendar background |
+| **Card Border Pink** | `#FBCFE8` | Card outlines and bottom navbar divider |
+| **Fetal Card Tint** | `#F8E3F4` | Background for the fetal growth & organ card |
+| **Action Black** | `#0F172A` | Scan Meal FAB, Manual/Scan pills, hydration buttons |
+
+---
+
+## 🚀 Getting Started
+
+### 1. Clone the Repository
+
+    git clone https://github.com/<your-username>/BloomMom.git
+    cd BloomMom
+
+### 2. Install Dependencies
+
+    npm install
+
+### 3. Configure Supabase & Twilio OTP
+
+1. Create a project at [Supabase](https://supabase.com) and add your project URL and anon key to `supabase.ts`.
+2. Ensure you have a `profiles` table with columns: `id`, `phone`, `role` (`mother` | `asha_admin`), `full_name`, and `ward_or_week`.
+3. Go to **Authentication → Sign In / Providers → Phone** and configure **Twilio**.
+4. **Testing Tip (Avoiding Twilio Trial Error `572002`):**
+   - Add your real phone number under **Verified Caller IDs** in your Twilio Console, **OR**
+   - In Supabase **Phone** provider settings, add test mappings under **Test Phone Numbers and OTPs** (no `+` sign, e.g., `919876543210=123456`) and make sure **Test OTPs Valid Until** is set to a **future date**.
+
+### 4. Start the App
+
+    npx expo start
+
+Scan the QR code with **Expo Go** (Android/iOS) or press `a` / `i` to open an emulator.
+
+---
+
+## 👥 Team
+
+Developed by **Srikar Karthik**, **Vikas**, and **Niyati**.
+
+---
+
+## 📄 License
+
+This project is open for educational and non-commercial use.
